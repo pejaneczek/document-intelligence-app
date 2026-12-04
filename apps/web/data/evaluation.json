@@ -1,0 +1,175 @@
+{
+  "dataset": {
+    "path": "eval",
+    "documents": 100,
+    "per_class": {
+      "invoice": 25,
+      "contract": 25,
+      "cv": 25,
+      "other": 25
+    },
+    "note": "Synthetic documents (Faker + reportlab); held-out seed, never used for training."
+  },
+  "classification": {
+    "keywords": {
+      "accuracy": 1.0,
+      "per_class": {
+        "invoice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "contract": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "cv": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        }
+      },
+      "confusion_matrix": {
+        "invoice": {
+          "invoice": 25,
+          "contract": 0,
+          "cv": 0,
+          "other": 0
+        },
+        "contract": {
+          "invoice": 0,
+          "contract": 25,
+          "cv": 0,
+          "other": 0
+        },
+        "cv": {
+          "invoice": 0,
+          "contract": 0,
+          "cv": 25,
+          "other": 0
+        },
+        "other": {
+          "invoice": 0,
+          "contract": 0,
+          "cv": 0,
+          "other": 25
+        }
+      },
+      "labels": [
+        "invoice",
+        "contract",
+        "cv",
+        "other"
+      ],
+      "ms_per_doc": 0.51
+    },
+    "textcat": {
+      "accuracy": 1.0,
+      "per_class": {
+        "invoice": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "contract": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "cv": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        }
+      },
+      "confusion_matrix": {
+        "invoice": {
+          "invoice": 25,
+          "contract": 0,
+          "cv": 0,
+          "other": 0
+        },
+        "contract": {
+          "invoice": 0,
+          "contract": 25,
+          "cv": 0,
+          "other": 0
+        },
+        "cv": {
+          "invoice": 0,
+          "contract": 0,
+          "cv": 25,
+          "other": 0
+        },
+        "other": {
+          "invoice": 0,
+          "contract": 0,
+          "cv": 0,
+          "other": 25
+        }
+      },
+      "labels": [
+        "invoice",
+        "contract",
+        "cv",
+        "other"
+      ],
+      "ms_per_doc": 1.39
+    }
+  },
+  "entities": {
+    "PERSON": {
+      "precision": 0.3293,
+      "recall": 0.7598,
+      "f1": 0.4595,
+      "support": 179,
+      "partial_precision": 0.3584,
+      "partial_recall": 0.8268,
+      "partial_f1": 0.5
+    },
+    "ORG": {
+      "precision": 0.3733,
+      "recall": 0.3849,
+      "f1": 0.379,
+      "support": 291,
+      "partial_precision": 0.5421,
+      "partial_recall": 0.5533,
+      "partial_f1": 0.5476
+    }
+  },
+  "ner_ms_per_doc": 16.31,
+  "invoice_fields": {
+    "invoice_number": {
+      "exact_match": 1.0,
+      "support": 25
+    },
+    "total": {
+      "exact_match": 1.0,
+      "support": 25
+    },
+    "due_date": {
+      "exact_match": 1.0,
+      "support": 25
+    }
+  },
+  "spacy_model": "en_core_web_sm-3.8.0"
+}

@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: docintel
+    ports: ["5433:5432"]  # 5433 on the host to avoid clashing with a local Postgres
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d docintel"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  localstack:
+    image: localstack/localstack:4.4
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: eu-central-1
+      S3_BUCKET: docintel-uploads
+    ports: ["4566:4566"]
+    volumes:
+      - ./infra/localstack/init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal s3api head-bucket --bucket docintel-uploads"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  nlp-service:
+    build: ./apps/nlp-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/docintel
+      AWS_REGION: eu-central-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      S3_BUCKET: docintel-uploads
+      S3_ENDPOINT_URL: http://localstack:4566
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-change-me}
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      localstack: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  web:
+    build: ./apps/web
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/docintel
+      AWS_REGION: eu-central-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      S3_BUCKET: docintel-uploads
+      S3_ENDPOINT_URL: http://localstack:4566
+      S3_PUBLIC_ENDPOINT_URL: http://localhost:4566
+      NLP_SERVICE_URL: http://nlp-service:8000
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-change-me}
+    ports: ["3000:3000"]
+    depends_on:
+      nlp-service: { condition: service_healthy }
+    profiles: ["full"]
+
+volumes:
+  pgdata:
