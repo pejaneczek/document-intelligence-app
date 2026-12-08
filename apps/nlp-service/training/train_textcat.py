@@ -57,12 +57,15 @@ def main() -> None:
     print(f"train={split} dev={len(examples) - split}")
 
     cfg = HERE / "config.cfg"
-    run = lambda *a: subprocess.run([sys.executable, "-m", "spacy", *a], check=True)  # noqa: E731
+    # Run from apps/nlp-service with relative paths so the saved model config holds no machine-specific paths
+    root = HERE.parent
+    rel = lambda p: str(p.relative_to(root))  # noqa: E731
+    run = lambda *a: subprocess.run([sys.executable, "-m", "spacy", *a], check=True, cwd=root)  # noqa: E731
     if not cfg.exists():
         # "efficiency" avoids needing large word vectors; the bag-of-words + CNN ensemble is plenty here
-        run("init", "config", str(cfg), "--lang", "en", "--pipeline", "textcat", "--optimize", "efficiency")
-    run("train", str(cfg), "--output", str(HERE / "model"),
-        "--paths.train", str(DATA / "train.spacy"), "--paths.dev", str(DATA / "dev.spacy"),
+        run("init", "config", rel(cfg), "--lang", "en", "--pipeline", "textcat", "--optimize", "efficiency")
+    run("train", rel(cfg), "--output", rel(HERE / "model"),
+        "--paths.train", rel(DATA / "train.spacy"), "--paths.dev", rel(DATA / "dev.spacy"),
         "--training.max_epochs", "15", "--training.patience", "400")
 
 
